@@ -53,108 +53,115 @@ const en: Dictionary = {
     headline: "Distinctive digital experiences,",
     headlineAccent: "crafted with precision.",
     subheadline:
-      "NOVIX is a design and software studio. We create brands, websites and digital products for companies that refuse to settle for ordinary.",
+      "We are with you at every stage of your business's digital development, from shaping the idea to delivering expert solutions.\nA lasting partner on your path to business growth and progress.",
     primaryCta: "Start a Project",
     secondaryCta: "View Our Work",
   },
   about: {
     title: "About NOVIX",
     intro:
-      "NOVIX brings designers and engineers together in one focused studio. We believe a digital product should feel as considered as it looks: every detail intentional, every interaction precise. From the first strategy session to launch and beyond, we work as an extension of your team, creating work that earns trust and lasts.",
-    mission: "Our mission is to give ambitious brands digital products worthy of their vision.",
+      "NOVIX is a specialized studio for the design, development and programming of digital products. Backed by more than 10 years of experience and a team of designers and software engineers, we help businesses turn their ideas into professional, efficient and scalable products.\n\nOur commitment at NOVIX goes beyond delivering a project. We hold ourselves responsible for quality, precision in execution, honoring our agreements and the value we create for your business. Our goal is not simply to build a product; it is to create a dependable experience of working together and a result you can confidently rely on.",
+    mission: "Our mission is to create valuable digital products that drive the growth and transformation of businesses.",
     imageAlt: "The NOVIX workspace in golden light, with a laptop on the desk and a digital globe behind it",
     pillars: [
-      { title: "Precision", text: "Every pixel and every line of code is intentional." },
-      { title: "Craft", text: "We treat your product with the care of a handmade, valuable piece of work." },
-      { title: "Partnership", text: "We stay beside you from the first idea to long after launch." },
+      { title: "Quality", text: "Quality is our standard, from the first design detail to the final moment of delivery." },
+      {
+        title: "Expertise",
+        text: "We bring technical knowledge and creative vision together to turn ideas into effective solutions.",
+      },
+      {
+        title: "Commitment",
+        text: "We honor our agreements, timelines and quality of execution, and stay beside your business throughout development.",
+      },
     ],
     stats: [
-      { value: "8+", label: "Years of experience", icon: "award" },
+      { value: "10+", label: "Years of experience", icon: "award" },
       { value: "120+", label: "Projects delivered", icon: "layers" },
-      { value: "60+", label: "Clients", icon: "team" },
-      { value: "12", label: "Industries served", icon: "globe" },
+      { value: "100", label: "Brands", icon: "team" },
+      { value: "20+", label: "Areas of expertise", icon: "globe" },
     ],
   },
   services: {
     title: "Services",
-    intro: "End-to-end design and development, delivered by one team with one standard of quality.",
+    intro: "Entrust our team with everything you need to grow and develop your brand.",
     discuss: "Discuss this service",
     items: [
-      {
-        id: "brand",
-        icon: "brand",
-        title: "Brand Identity & Strategy",
-        description:
-          "Positioning, logo systems and brand guidelines that give your business a distinct, premium presence.",
-        tags: ["Brand strategy", "Logo design", "Visual identity", "Brand guidelines"],
-      },
-      {
-        id: "uiux",
-        icon: "design",
-        title: "UI/UX & Product Design",
-        description:
-          "Research-led interfaces that are intuitive to use and beautiful to look at, from wireframes to complete design systems.",
-        tags: ["User research", "Wireframing", "Prototyping", "Design systems"],
-      },
       {
         id: "web",
         icon: "web",
         title: "Website Design & Development",
         description:
-          "Fast, secure, multilingual websites with refined motion and a content panel your team can manage with ease.",
-        tags: ["Corporate websites", "Landing pages", "CMS", "SEO"],
+          "Professional, fast and user-friendly websites that showcase your brand identity, earn your customers' trust and help your business grow.",
+        tags: ["Corporate websites", "Online stores", "Custom platforms", "Landing pages"],
       },
       {
         id: "mobile",
         icon: "mobile",
-        title: "Mobile App Development",
+        title: "Mobile App Design & Development",
         description:
-          "High-quality iOS and Android apps, designed for real users and built to grow with your business.",
-        tags: ["iOS", "Android", "Cross-platform", "App store launch"],
+          "Smart, practical apps for iOS and Android with a smooth user experience, powerful performance and room to grow.",
+        tags: ["iOS apps", "Android apps", "Cross-platform apps", "UI/UX design"],
+      },
+      {
+        id: "seo",
+        icon: "gauge",
+        title: "SEO & Digital Growth",
+        description:
+          "Increase your business's visibility on Google and intelligent search engines, attract the right audience and turn online traffic into real customers.",
+        tags: ["Technical SEO", "On-page SEO", "Content strategy", "Answer engine optimization", "AI search optimization"],
+      },
+      {
+        id: "brand",
+        icon: "brand",
+        title: "Brand Strategy & Visual Identity",
+        description:
+          "A unique and lasting identity for your brand, from strategy and positioning to logo design and a complete visual identity system.",
+        tags: ["Brand strategy", "Brand identity", "Logo design", "Brand guidelines"],
+      },
+      {
+        id: "ai",
+        icon: "layers",
+        title: "AI Solutions & Business Automation",
+        description:
+          "Smarter business processes through artificial intelligence, intelligent assistants and automated operations that boost productivity and reduce costs.",
+        tags: ["AI integration", "AI agents", "Intelligent chatbots", "Workflow automation"],
       },
       {
         id: "software",
         icon: "software",
-        title: "Custom Software & Web Apps",
+        title: "Custom Software & Digital Solutions",
         description:
-          "Dashboards, platforms and internal tools engineered around your workflow, with clean architecture and room to grow.",
-        tags: ["Web apps", "Dashboards", "API integration", "Cloud"],
-      },
-      {
-        id: "support",
-        icon: "support",
-        title: "Support & Growth",
-        description: "Ongoing maintenance, performance monitoring and continuous improvement after launch.",
-        tags: ["Maintenance", "Monitoring", "Optimization"],
+          "Custom software tailored to your business needs, from online platforms and management systems to complex, integrated solutions.",
+        tags: ["Custom software", "Software platforms", "CRM & ERP systems", "System & API integration"],
       },
     ],
   },
   expertise: {
-    title: "Technologies & Expertise",
-    intro: "We choose proven, modern tools for every project, never trends for their own sake.",
-    toolsLabel: "tools",
-    groups: [
-      { name: "Design", icon: "design", technologies: ["Figma", "Adobe Creative Cloud", "Blender"] },
-      { name: "Frontend", icon: "web", technologies: ["React", "Next.js", "TypeScript", "GSAP"] },
-      { name: "Backend", icon: "software", technologies: ["Node.js", "PostgreSQL", "Payload CMS", "REST & GraphQL"] },
-      { name: "Mobile", icon: "mobile", technologies: ["React Native", "Flutter", "Swift"] },
-      { name: "Cloud & DevOps", icon: "cloud", technologies: ["Docker", "CI/CD", "Linux", "CDN"] },
+    title: "Our Standards",
+    intro: "On every project, we go beyond expectations and maintain quality at every stage of development.",
+    technologies: [
+      "Web Development",
+      "Mobile App Development",
+      "SEO & Digital Growth",
+      "Brand Strategy & Identity",
+      "AI & Business Automation",
+      "Custom Software Development",
     ],
     highlights: [
       {
         icon: "gauge",
-        title: "Performance first",
-        text: "Sites and apps engineered to load fast and stay fast.",
+        title: "Quality & Precision",
+        text: "Quality is our standard, from the first design detail to the final moment of delivery.",
       },
       {
         icon: "globe",
-        title: "Bilingual by nature",
-        text: "Deep experience building products that work flawlessly in Persian and English.",
+        title: "Expertise & Innovation",
+        text: "We bring technical knowledge and creative vision together to turn ideas into effective solutions.",
       },
       {
         icon: "eye",
-        title: "Accessible by design",
-        text: "Interfaces everyone can use, built to international accessibility standards.",
+        title: "Commitment & Trust",
+        text: "We honor our agreements, timelines and quality of execution, and stay beside your business throughout development.",
       },
     ],
   },
@@ -348,19 +355,19 @@ const en: Dictionary = {
     items: [
       {
         quote:
-          "NOVIX understood our brand better than we could explain it. The result feels premium in every detail, in both languages.",
+          "It was important for us to find a team that would do more than just execute the project and would truly care about understanding our needs and goals. Thank you so much for all your hard work. You're the best.",
         name: "Sara Ahmadi",
         role: "Founder, Saffron House",
       },
       {
         quote:
-          "Clear process, honest timelines and an exceptional final product. Our team finally has one platform it enjoys using.",
+          "NOVIX turned what we had in mind into reality with precision and quality. Working with this team was a great experience for us.",
         name: "Reza Karimi",
         role: "Operations Director, Kavir Logistics",
       },
       {
         quote:
-          "From the first workshop to launch, the team was precise and calm. The app has raised the standard for our whole company.",
+          "Ever since you designed our brand's website, our sales have grown a lot, without any hassle on our side. I wish I had found you sooner. You're amazing.",
         name: "Daniel Moore",
         role: "Product Lead, Orbit Financial",
       },
@@ -386,11 +393,6 @@ const en: Dictionary = {
           "Send us a message using the form below. We'll arrange a short call to understand your goals, then share a proposal covering scope, timeline and cost.",
       },
       {
-        question: "Who owns the design and code?",
-        answer:
-          "You do. Once the project is paid in full, all design files, source code and project assets are transferred to you.",
-      },
-      {
         question: "Do you offer support after launch?",
         answer:
           "Yes. Every project includes a support period after launch, and we offer ongoing maintenance plans for updates, monitoring and improvements.",
@@ -404,10 +406,6 @@ const en: Dictionary = {
         question: "How many revisions are included?",
         answer:
           "Each design stage includes agreed rounds of revisions. We define this in the proposal, so there are no surprises.",
-      },
-      {
-        question: "Will you sign an NDA?",
-        answer: "Of course. We are happy to sign a non-disclosure agreement before you share any project details.",
       },
     ],
     ctaTitle: "Still have questions?",

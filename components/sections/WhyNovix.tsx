@@ -16,8 +16,8 @@ export function WhyNovix({ dict }: { dict: Dictionary }) {
           align="center"
         />
         <ul className="why-grid">
-          {why.items.map((item, i) => (
-            <li key={item.title} className="why-item card reveal" style={{ "--delay": `${(i % 3) * 90}ms` } as React.CSSProperties}>
+          {why.items.map((item) => (
+            <li key={item.title} className="why-item card reveal reveal-card">
               <span className="card-icon">
                 <Icon name={item.icon} />
               </span>

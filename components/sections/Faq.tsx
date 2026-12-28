@@ -12,7 +12,7 @@ export function Faq({ dict }: { dict: Dictionary }) {
       <div className="container faq-layout">
         <div className="faq-aside">
           <SectionHeading id="faq" locale={dict.locale} label={dict.sectionLabels.faq} title={faq.title} intro={faq.intro} />
-          <div className="faq-cta gold-border spotlight reveal">
+          <div className="faq-cta gold-border spotlight reveal reveal-card">
             <span className="spot" aria-hidden="true" />
             <h3 className="faq-cta-title">{faq.ctaTitle}</h3>
             <p className="card-text">{faq.ctaText}</p>
@@ -25,11 +25,7 @@ export function Faq({ dict }: { dict: Dictionary }) {
 
         <div className="faq-list">
           {faq.items.map((item, i) => (
-            <details
-              key={item.question}
-              className="faq-item reveal"
-              style={{ "--delay": `${Math.min(i, 4) * 60}ms` } as React.CSSProperties}
-            >
+            <details key={item.question} className="faq-item reveal">
               <summary>
                 <span className="faq-index" aria-hidden="true">
                   {toLocaleDigits(String(i + 1).padStart(2, "0"), dict.locale)}

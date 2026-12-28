@@ -7,7 +7,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
   const { footer, a11y, nav, meta } = dict;
   return (
     <footer className="site-footer">
-      <div className="container footer-grid">
+      <div className="container footer-grid reveal reveal-group">
         <div className="footer-brand">
           <a href="#hero" aria-label={a11y.logoHome} className="footer-logo">
             <img src="/brand/novix-wordmark.png" alt="" width={655} height={97} loading="lazy" />
@@ -53,7 +53,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
         </div>
       </div>
 
-      <div className="container footer-bottom">
+      <div className="container footer-bottom reveal reveal-fade">
         <p className="footer-copy">
           © {copyrightYear(dict.locale)} {meta.siteName}. {footer.rights}
         </p>

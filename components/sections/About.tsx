@@ -12,7 +12,7 @@ export function About({ dict }: { dict: Dictionary }) {
     <Section id="about" className="about-section">
       <GoldAmbient variant="about" />
       <div className="about-stage">
-        <div className="about-backdrop">
+        <div className="about-backdrop reveal reveal-media">
           <Image
             src={studio}
             alt={about.imageAlt}
@@ -28,13 +28,17 @@ export function About({ dict }: { dict: Dictionary }) {
         <div className="container about-stage-inner">
           <div className="about-copy">
             <SectionHeading id="about" locale={dict.locale} label={dict.sectionLabels.about} title={about.title} />
-            <p className="about-intro reveal">{about.intro}</p>
+            {about.intro.split("\n\n").map((paragraph) => (
+              <p key={paragraph} className="about-intro reveal">
+                {paragraph}
+              </p>
+            ))}
             <blockquote className="about-mission reveal">
               <p>{about.mission}</p>
             </blockquote>
             <ul className="pillars">
               {about.pillars.map((pillar, i) => (
-                <li key={pillar.title} className="pillar reveal" style={{ "--delay": `${i * 90}ms` } as React.CSSProperties}>
+                <li key={pillar.title} className="pillar reveal">
                   <span className="pillar-index gold-text">{toLocaleDigits(String(i + 1).padStart(2, "0"), dict.locale)}</span>
                   <div>
                     <h3 className="pillar-title">{pillar.title}</h3>
@@ -49,12 +53,8 @@ export function About({ dict }: { dict: Dictionary }) {
 
       <div className="container">
         <ul className="stat-cards">
-          {about.stats.map((stat, i) => (
-            <li
-              key={stat.label}
-              className="stat-card spotlight reveal"
-              style={{ "--delay": `${i * 100}ms` } as React.CSSProperties}
-            >
+          {about.stats.map((stat) => (
+            <li key={stat.label} className="stat-card spotlight reveal reveal-card">
               <span className="spot" aria-hidden="true" />
               <span className="stat-card-icon">
                 <Icon name={stat.icon} />

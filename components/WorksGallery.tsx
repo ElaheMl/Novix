@@ -45,7 +45,7 @@ export function WorksGallery({ works, closeLabel, locale }: Props) {
     <>
       <ul className="works-grid">
         {projects.map((item, i) => (
-          <li key={item.slug} className="reveal" style={{ "--delay": `${(i % 3) * 90}ms` } as React.CSSProperties}>
+          <li key={item.slug} className="reveal reveal-card">
             <button type="button" className="work-card" onClick={() => open(i)} aria-haspopup="dialog">
               <ProjectCover monogram={item.monogram} palette={item.palette} />
               <span className="work-card-body">

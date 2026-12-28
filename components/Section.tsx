@@ -27,7 +27,7 @@ interface HeadingProps {
 export function SectionHeading({ id, locale, label, title, intro, align = "start" }: HeadingProps) {
   const number = toLocaleDigits(String(sectionIds.indexOf(id)).padStart(2, "0"), locale);
   return (
-    <div className={`section-heading reveal align-${align}`}>
+    <div className={`section-heading reveal reveal-heading align-${align}`}>
       <p className="section-label">
         <span className="section-number">{number}</span>
         <span className="section-rule" aria-hidden="true" />

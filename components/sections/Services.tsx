@@ -22,12 +22,8 @@ export function Services({ dict }: { dict: Dictionary }) {
           intro={services.intro}
         />
         <ul className="services-grid">
-          {services.items.map((service, i) => (
-            <li
-              key={service.id}
-              className="service-card card reveal"
-              style={{ "--delay": `${(i % 3) * 90}ms` } as React.CSSProperties}
-            >
+          {services.items.map((service) => (
+            <li key={service.id} className="service-card card reveal reveal-card">
               <span className="card-icon">
                 <Icon name={service.icon} />
               </span>

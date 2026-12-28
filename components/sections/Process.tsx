@@ -24,7 +24,7 @@ export function Process({ dict }: { dict: Dictionary }) {
             {process.steps.map((step) => (
               <li key={step.number} className="timeline-step" data-timeline-step>
                 <span className="timeline-node" aria-hidden="true" />
-                <div className="timeline-card card spotlight reveal">
+                <div className="timeline-card card spotlight reveal reveal-card">
                   <span className="spot" aria-hidden="true" />
                   <span className="timeline-number" aria-hidden="true">
                     {step.number}

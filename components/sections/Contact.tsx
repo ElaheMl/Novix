@@ -18,7 +18,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
     <Section id="contact" className="contact-section">
       <GoldAmbient variant="contact" particles={14} />
       <div className="container">
-        <div className="contact-head reveal">
+        <div className="contact-head reveal reveal-heading">
           <p className="section-label">
             <span className="section-rule" aria-hidden="true" />
             <span>{dict.sectionLabels.contact}</span>
@@ -30,7 +30,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
           <p className="section-intro">{contact.text}</p>
         </div>
 
-        <div className="contact-panel gold-border reveal">
+        <div className="contact-panel gold-border reveal reveal-card">
           <aside className="contact-info">
             <p className="availability">
               <span className="availability-dot" aria-hidden="true" />
@@ -43,7 +43,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
             </div>
 
             <h3 className="contact-direct-title">{contact.directTitle}</h3>
-            <ul className="contact-channels">
+            <ul className="contact-channels reveal reveal-group">
               {channels.map((channel) => (
                 <li key={channel.label}>
                   <a

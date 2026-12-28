@@ -36,7 +36,7 @@ export type IconName =
   | "award"
   | "layers";
 
-export type ServiceId = "brand" | "uiux" | "web" | "mobile" | "software" | "support";
+export type ServiceId = "brand" | "uiux" | "web" | "mobile" | "software" | "support" | "seo" | "ai";
 
 export interface NavLink {
   label: string;
@@ -112,8 +112,7 @@ export interface Dictionary {
   expertise: {
     title: string;
     intro: string;
-    toolsLabel: string;
-    groups: { name: string; icon: IconName; technologies: string[] }[];
+    technologies: string[];
     highlights: { icon: IconName; title: string; text: string }[];
   };
   works: {

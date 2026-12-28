@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { sectionIds, type Dictionary, type Locale, type SectionId } from "@/content/types";
+import { prefersReducedMotion } from "@/lib/scroll";
 import { ArrowIcon } from "./Icon";
 import { LanguageSwitch } from "./LanguageSwitch";
-import { SECTION_CHANGE_EVENT } from "./PageEnhancements";
+import { CLOSE_DIALOG_EVENT, SECTION_CHANGE_EVENT } from "./PageEnhancements";
 
 interface Props {
   locale: Locale;
@@ -27,6 +28,42 @@ export function Header({ locale, otherLocale, nav, a11y, availability }: Props) 
   const [active, setActive] = useState<SectionId | null>(null);
   const [solid, setSolid] = useState(false);
   const menuRef = useRef<HTMLDialogElement>(null);
+  const closeTimer = useRef(0);
+
+  function openMenu() {
+    const menu = menuRef.current;
+    if (!menu || menu.open) return;
+    menu.classList.remove("is-closing");
+    menu.showModal();
+  }
+
+  function closeMenu() {
+    const menu = menuRef.current;
+    if (!menu?.open || menu.classList.contains("is-closing")) return;
+    if (prefersReducedMotion()) {
+      menu.close();
+      return;
+    }
+    menu.classList.add("is-closing");
+    closeTimer.current = window.setTimeout(() => {
+      menu.close();
+      menu.classList.remove("is-closing");
+    }, 320);
+  }
+
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+    function onCloseRequest(event: Event) {
+      event.preventDefault();
+      closeMenu();
+    }
+    menu.addEventListener(CLOSE_DIALOG_EVENT, onCloseRequest);
+    return () => {
+      menu.removeEventListener(CLOSE_DIALOG_EVENT, onCloseRequest);
+      window.clearTimeout(closeTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const targets = new Set(nav.items.map((item) => item.target));
@@ -71,53 +108,55 @@ export function Header({ locale, otherLocale, nav, a11y, availability }: Props) 
   ));
 
   return (
-    <header className={`site-header ${solid ? "is-solid" : ""}`}>
-      <div className="container header-inner">
-        <a href="#hero" className="header-logo" aria-label={a11y.logoHome}>
-          <img src="/brand/novix-wordmark.png" alt="" width={655} height={97} />
-        </a>
-
-        <nav className="header-nav" aria-label={a11y.mainNav}>
-          <ul>{links}</ul>
-        </nav>
-
-        <div className="header-actions">
-          <LanguageSwitch target={otherLocale} label={nav.otherLanguageLabel} ariaLabel={a11y.switchLanguage} />
-          <a href="#contact" className={`btn btn-gold btn-sm header-cta ${active === "contact" ? "is-active" : ""}`}>
-            {nav.cta}
+    <>
+      <header className={`site-header ${solid ? "is-solid" : ""}`}>
+        <div className="container header-inner">
+          <a href="#hero" className="header-logo" aria-label={a11y.logoHome}>
+            <img src="/brand/novix-wordmark.png" alt="" width={655} height={97} />
           </a>
-          <button
-            type="button"
-            className="menu-button"
-            aria-label={a11y.openMenu}
-            aria-haspopup="dialog"
-            onClick={() => menuRef.current?.showModal()}
-          >
-            <span />
-            <span />
-          </button>
+
+          <nav className="header-nav" aria-label={a11y.mainNav}>
+            <ul>{links}</ul>
+          </nav>
+
+          <div className="header-actions">
+            <LanguageSwitch target={otherLocale} label={nav.otherLanguageLabel} ariaLabel={a11y.switchLanguage} />
+            <a href="#contact" className={`btn btn-gold btn-sm header-cta ${active === "contact" ? "is-active" : ""}`}>
+              {nav.cta}
+            </a>
+            <button
+              type="button"
+              className="menu-button"
+              aria-label={a11y.openMenu}
+              aria-haspopup="dialog"
+              onClick={openMenu}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <dialog
         ref={menuRef}
         className="mobile-menu"
         aria-label={a11y.mainNav}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
+        onCancel={(event) => {
+          event.preventDefault();
+          closeMenu();
         }}
       >
+        <div className="mobile-menu-overlay" aria-hidden="true" onClick={closeMenu} />
         <div className="mobile-menu-panel">
           <span className="mobile-menu-glow" aria-hidden="true" />
           <div className="mobile-menu-top">
             <img src="/brand/novix-wordmark.png" alt="" width={655} height={97} className="mobile-menu-logo" />
-            <form method="dialog">
-              <button type="submit" className="mobile-menu-close" aria-label={a11y.closeMenu}>
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </button>
-            </form>
+            <button type="button" className="mobile-menu-close" aria-label={a11y.closeMenu} onClick={closeMenu}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </button>
           </div>
           <p className="mobile-menu-status">
             <span className="availability-dot" aria-hidden="true" />
@@ -151,6 +190,6 @@ export function Header({ locale, otherLocale, nav, a11y, availability }: Props) 
           </div>
         </div>
       </dialog>
-    </header>
+    </>
   );
 }

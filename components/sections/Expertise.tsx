@@ -1,12 +1,14 @@
 import type { Dictionary } from "@/content/types";
-import { toLocaleDigits } from "@/lib/digits";
 import { GoldAmbient } from "../GoldAmbient";
 import { Icon } from "../Icon";
 import { Section, SectionHeading } from "../Section";
 
 export function Expertise({ dict }: { dict: Dictionary }) {
   const { expertise } = dict;
-  const allTechnologies = expertise.groups.flatMap((group) => group.technologies);
+  const allTechnologies = expertise.technologies;
+  // Keep the scroll speed of the original 18-item track (143 characters over 60s).
+  const trackLength = allTechnologies.reduce((sum, tech) => sum + tech.length + 5, 0);
+  const duration = Math.round((60 * trackLength) / (143 + 18 * 5));
 
   return (
     <Section id="expertise" className="section-tinted expertise-section">
@@ -25,8 +27,8 @@ export function Expertise({ dict }: { dict: Dictionary }) {
         />
       </div>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
+      <div className="marquee reveal reveal-fade" aria-hidden="true">
+        <div className="marquee-track" style={{ animationDuration: `${duration}s` }}>
           {[...allTechnologies, ...allTechnologies].map((tech, i) => (
             <span key={`${tech}-${i}`} className="marquee-item">
               {tech}
@@ -37,35 +39,7 @@ export function Expertise({ dict }: { dict: Dictionary }) {
       </div>
 
       <div className="container">
-        <ul className="skill-grid">
-          {expertise.groups.map((group, i) => (
-            <li
-              key={group.name}
-              className="skill-card card spotlight reveal"
-              style={{ "--delay": `${i * 80}ms` } as React.CSSProperties}
-            >
-              <span className="spot" aria-hidden="true" />
-              <div className="skill-card-head">
-                <span className="card-icon">
-                  <Icon name={group.icon} />
-                </span>
-                <span className="skill-count">
-                  {toLocaleDigits(String(group.technologies.length), dict.locale)} {expertise.toolsLabel}
-                </span>
-              </div>
-              <h3 className="card-title">{group.name}</h3>
-              <ul className="skill-list">
-                {group.technologies.map((tech) => (
-                  <li key={tech}>
-                    <bdi>{tech}</bdi>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-
-        <ul className="highlight-strip reveal">
+        <ul className="highlight-strip reveal reveal-card reveal-group">
           {expertise.highlights.map((item) => (
             <li key={item.title} className="highlight-item">
               <span className="card-icon">

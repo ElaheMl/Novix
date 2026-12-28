@@ -102,6 +102,66 @@ body {
   color: #0b0906;
 }
 
+/* Chromium ignores ::-webkit-scrollbar when scrollbar-color is set, so the
+   standard properties are only applied where the pseudo-elements are missing. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-600) var(--black);
+  }
+}
+
+@supports selector(::-webkit-scrollbar) {
+  :where(*) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(90deg, #050505, #0d0b08 50%, #050505);
+  box-shadow: inset 0 0 0 1px rgba(214, 178, 94, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8a6420, #d6b25e 30%, #fff0c4 50%, #d6b25e 70%, #8a6420) padding-box;
+  box-shadow: 0 0 10px rgba(214, 178, 94, 0.35);
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+  min-width: 48px;
+  background: linear-gradient(90deg, #8a6420, #d6b25e 30%, #fff0c4 50%, #d6b25e 70%, #8a6420) padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #a97c2c, #ecd08c 30%, #fff6dc 50%, #ecd08c 70%, #a97c2c) padding-box;
+  box-shadow: 0 0 14px rgba(236, 208, 140, 0.55);
+}
+
+::-webkit-scrollbar-thumb:horizontal:hover,
+::-webkit-scrollbar-thumb:horizontal:active {
+  background: linear-gradient(90deg, #a97c2c, #ecd08c 30%, #fff6dc 50%, #ecd08c 70%, #a97c2c) padding-box;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--black);
+}
+
 img,
 svg {
   display: block;
@@ -518,66 +578,71 @@ textarea {
   margin: 0;
   padding: 0;
   border: 0;
+  overflow: hidden;
+  overflow: clip;
   color: var(--text);
-  background: rgba(3, 3, 2, 0.58);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  transition:
-    opacity 0.45s var(--ease-out),
-    overlay 0.55s allow-discrete,
-    display 0.55s allow-discrete;
+  background: transparent;
 }
 
 .mobile-menu[open] {
   display: block;
-  opacity: 1;
 }
 
 .mobile-menu::backdrop {
   background: transparent;
 }
 
-html:has(.mobile-menu[open]) {
-  overflow: hidden;
+.mobile-menu-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 3, 2, 0.58);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.mobile-menu[open] .mobile-menu-overlay {
+  animation: fade-in 0.4s var(--ease) both;
+}
+
+.mobile-menu.is-closing .mobile-menu-overlay {
+  animation: fade-out 0.32s var(--ease) both;
 }
 
 .mobile-menu-panel {
+  --menu-from: -100%;
   position: absolute;
   inset-block: 0;
-  inset-inline-end: 0;
+  inset-inline-start: 0;
   display: flex;
   flex-direction: column;
   width: min(82vw, 330px);
   padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   isolation: isolate;
   background: linear-gradient(180deg, #15120c 0%, #0a0907 42%, #060605 100%);
-  box-shadow: calc(-30px * var(--dir)) 0 80px rgba(0, 0, 0, 0.65);
-  translate: calc(100% * var(--dir)) 0;
-  transition: translate 0.55s var(--ease-out);
+  box-shadow: calc(30px * var(--dir)) 0 80px rgba(0, 0, 0, 0.65);
+  will-change: transform;
+}
+
+[dir="rtl"] .mobile-menu-panel {
+  --menu-from: 100%;
 }
 
 .mobile-menu[open] .mobile-menu-panel {
-  translate: 0 0;
+  animation: menu-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@starting-style {
-  .mobile-menu[open] {
-    opacity: 0;
-  }
-
-  .mobile-menu[open] .mobile-menu-panel {
-    translate: calc(100% * var(--dir)) 0;
-  }
+.mobile-menu.is-closing .mobile-menu-panel {
+  animation: menu-out 0.32s cubic-bezier(0.4, 0, 0.6, 1) both;
 }
 
 .mobile-menu-panel::before {
   content: "";
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 0;
+  inset-inline-end: 0;
   width: 1px;
   background: linear-gradient(180deg, transparent, rgba(233, 200, 120, 0.55) 22%, rgba(214, 165, 70, 0.18) 70%, transparent);
 }
@@ -585,7 +650,7 @@ html:has(.mobile-menu[open]) {
 .mobile-menu-glow {
   position: absolute;
   top: -130px;
-  inset-inline-end: -130px;
+  inset-inline-start: -130px;
   z-index: -1;
   width: 320px;
   height: 320px;
@@ -732,8 +797,8 @@ html:has(.mobile-menu[open]) {
 }
 
 .mobile-menu[open] .mobile-menu-links li {
-  animation: menu-item 0.6s var(--ease-out) both;
-  animation-delay: calc(140ms + var(--i, 0) * 45ms);
+  animation: menu-item 0.5s var(--ease-out) both;
+  animation-delay: calc(100ms + var(--i, 0) * 40ms);
 }
 
 .mobile-menu-bottom {
@@ -754,10 +819,34 @@ html:has(.mobile-menu[open]) {
   font-size: 0.86rem;
 }
 
+@keyframes menu-in {
+  from {
+    transform: translate3d(var(--menu-from), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes menu-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--menu-from), 0, 0);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes menu-item {
   from {
     opacity: 0;
-    translate: calc(22px * var(--dir)) 0;
+    translate: calc(-16px * var(--dir)) 0;
   }
 }
 
@@ -861,6 +950,7 @@ html[lang="fa"] .hero-title {
 
 .hero-sub {
   max-width: 58ch;
+  white-space: pre-line;
   margin-top: 1.5rem;
   color: var(--text-soft);
   font-size: clamp(1rem, 1.35vw, 1.15rem);
@@ -1155,17 +1245,202 @@ html[lang="fa"] .section-title {
   margin-inline: auto;
 }
 
-html.js .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 1s var(--ease-out) var(--delay, 0ms),
-    transform 1s var(--ease-out) var(--delay, 0ms);
+/* ==========================================================================
+   Scroll reveal
+   ========================================================================== */
+
+.section-rule {
+  transform-origin: left center;
 }
 
-html.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
+[dir="rtl"] .section-rule {
+  transform-origin: right center;
+}
+
+.contact-head .section-rule:first-child {
+  transform-origin: right center;
+}
+
+[dir="rtl"] .contact-head .section-rule:first-child {
+  transform-origin: left center;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.js {
+    --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --reveal-y: 18px;
+  }
+
+  html.js .reveal:not(.is-visible) {
+    opacity: 0;
+  }
+
+  html.js .reveal.is-visible:not(.is-instant) {
+    animation: reveal-up 0.8s var(--reveal-ease) var(--delay, 0ms) backwards;
+  }
+
+  html.js .reveal-card.is-visible:not(.is-instant) {
+    animation-name: reveal-card;
+    animation-duration: 0.85s;
+  }
+
+  html.js .reveal-fade.is-visible:not(.is-instant) {
+    animation-name: fade-in;
+    animation-duration: 1s;
+  }
+
+  html.js .reveal-media.is-visible:not(.is-instant) {
+    animation: fade-in 1.3s var(--ease) backwards;
+  }
+
+  html.js .about-backdrop.is-visible:not(.is-instant) .about-backdrop-img {
+    animation:
+      reveal-zoom 1.8s var(--reveal-ease) backwards,
+      ken-burns 26s ease-in-out infinite alternate;
+  }
+
+  html.js .reveal-heading.is-visible:not(.is-instant),
+  html.js .reveal-group:not(.reveal-card).is-visible:not(.is-instant) {
+    animation: none;
+  }
+
+  html.js .reveal-heading.is-visible:not(.is-instant) > *,
+  html.js .reveal-group.is-visible:not(.is-instant) > * {
+    animation: reveal-up 0.8s var(--reveal-ease) var(--delay, 0ms) backwards;
+  }
+
+  html.js .reveal-heading.is-visible:not(.is-instant) > :is(.section-title, .contact-title) {
+    --reveal-y: 22px;
+    animation-duration: 0.95s;
+  }
+
+  html.js :is(.reveal-heading, .reveal-group).is-visible:not(.is-instant) > :nth-child(2) {
+    animation-delay: calc(var(--delay, 0ms) + 90ms);
+  }
+
+  html.js :is(.reveal-heading, .reveal-group).is-visible:not(.is-instant) > :nth-child(3) {
+    animation-delay: calc(var(--delay, 0ms) + 180ms);
+  }
+
+  html.js .reveal-group.is-visible:not(.is-instant) > :nth-child(n + 4) {
+    animation-delay: calc(var(--delay, 0ms) + 260ms);
+  }
+
+  html.js .highlight-strip.is-visible:not(.is-instant) > * {
+    --reveal-y: 10px;
+  }
+
+  html.js .reveal-heading.is-visible:not(.is-instant) .section-rule {
+    animation: reveal-rule 1s var(--reveal-ease) calc(var(--delay, 0ms) + 120ms) backwards;
+  }
+
+  html.js .about-mission.is-visible:not(.is-instant)::before {
+    transform-origin: top;
+    animation: reveal-bar 1s var(--reveal-ease) calc(var(--delay, 0ms) + 100ms) backwards;
+  }
+
+  html.js .reveal-card.is-visible:not(.is-instant) > :is(.card-icon, .stat-card-icon) {
+    animation: reveal-icon 0.8s var(--reveal-ease) calc(var(--delay, 0ms) + 140ms) backwards;
+  }
+
+  html.js .reveal-card.is-visible:not(.is-instant) .project-cover {
+    animation: reveal-cover 1.2s var(--reveal-ease) var(--delay, 0ms) backwards;
+  }
+
+  html.js .reveal-card.is-visible:not(.is-instant) .project-cover-monogram {
+    animation: reveal-icon 1s var(--reveal-ease) calc(var(--delay, 0ms) + 120ms) backwards;
+  }
+
+  html.js .reveal-card.is-visible:not(.is-instant) .timeline-number {
+    animation: fade-in 1.2s var(--ease) calc(var(--delay, 0ms) + 200ms) backwards;
+  }
+
+  html.js .reveal-shell:not(.is-visible) {
+    opacity: 1;
+  }
+
+  html.js .reveal-shell.is-visible:not(.is-instant) {
+    animation: none;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  html.js .timeline-card {
+    --reveal-x: calc(16px * var(--dir));
+  }
+
+  html.js .timeline-step:nth-child(even) .timeline-card {
+    --reveal-x: calc(-16px * var(--dir));
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 639px) {
+  html.js {
+    --reveal-y: 14px;
+  }
+
+  html.js .testimonials-grid > .reveal:not(.is-visible) {
+    opacity: 1;
+  }
+
+  html.js .testimonials-grid > .reveal.is-visible:not(.is-instant) {
+    animation: none;
+  }
+
+  html.js .reveal-shell:not(.is-visible) {
+    opacity: 0;
+  }
+
+  html.js .reveal-shell.is-visible:not(.is-instant) {
+    animation: reveal-card 0.85s var(--reveal-ease) 80ms backwards;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-y, 18px);
+  }
+}
+
+@keyframes reveal-card {
+  from {
+    opacity: 0;
+    translate: var(--reveal-x, 0) calc(var(--reveal-y, 18px) + 4px);
+    scale: 0.985;
+  }
+}
+
+@keyframes reveal-icon {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@keyframes reveal-zoom {
+  from {
+    scale: 1.06;
+  }
+}
+
+@keyframes reveal-cover {
+  from {
+    opacity: 0.4;
+    scale: 1.06;
+  }
+}
+
+@keyframes reveal-rule {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes reveal-bar {
+  from {
+    scale: 1 0;
+  }
 }
 
 /* ==========================================================================
@@ -1181,8 +1456,7 @@ html.js .reveal.is-visible {
   overflow: hidden;
   transition:
     border-color 0.4s var(--ease),
-    transform 0.5s var(--ease-out),
-    opacity 1s var(--ease-out) var(--delay, 0ms);
+    transform 0.5s var(--ease-out);
 }
 
 .card::before {
@@ -1207,13 +1481,7 @@ html.js .reveal.is-visible {
   opacity: 1;
 }
 
-html.js .card.reveal.is-visible {
-  transition:
-    border-color 0.4s var(--ease),
-    transform 0.5s var(--ease-out);
-}
-
-html.js .card.reveal.is-visible:hover {
+html.js .card.reveal:hover {
   transform: translateY(-4px);
 }
 
@@ -1364,6 +1632,10 @@ html[lang="fa"] .about-intro {
   font-weight: 400;
 }
 
+.about-intro + .about-intro {
+  margin-top: 1em;
+}
+
 .about-mission {
   position: relative;
   margin-top: 28px;
@@ -1450,6 +1722,10 @@ html[lang="fa"] .about-mission {
     0 0 44px -20px rgba(214, 165, 70, 0.28),
     inset 0 1px 0 rgba(255, 231, 180, 0.08);
   overflow: hidden;
+  transition:
+    transform 0.5s var(--ease-out),
+    border-color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
 }
 
 .stat-card::before {
@@ -1463,15 +1739,7 @@ html[lang="fa"] .about-mission {
   transition: opacity 0.5s var(--ease);
 }
 
-html.js .stat-card.reveal.is-visible {
-  transition:
-    transform 0.5s var(--ease-out),
-    border-color 0.5s var(--ease),
-    box-shadow 0.5s var(--ease);
-}
-
-.stat-card:hover,
-html.js .stat-card.reveal.is-visible:hover {
+.stat-card:hover {
   transform: translateY(-5px);
   border-color: rgba(214, 178, 94, 0.45);
   box-shadow:
@@ -1704,85 +1972,9 @@ html.js .stat-card.reveal.is-visible:hover {
   -webkit-text-stroke: 0;
 }
 
-.skill-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-}
-
-.skill-card {
-  display: flex;
-  flex-direction: column;
-  padding: 26px 24px 28px;
-}
-
-.skill-card::after {
-  content: "";
-  position: absolute;
-  inset-inline: 24px;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 228, 170, 0.8), transparent);
-  opacity: 0;
-  transition: opacity 0.5s var(--ease);
-}
-
-.skill-card:hover::after {
-  opacity: 1;
-}
-
-.skill-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.skill-count {
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.skill-card .card-title {
-  margin-top: 1.3rem;
-  color: var(--gold-50);
-}
-
-.skill-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--line);
-}
-
-.skill-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-soft);
-  font-size: 0.92rem;
-  transition: color 0.3s var(--ease);
-}
-
-.skill-list li::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  flex: none;
-  transform: rotate(45deg);
-  background: var(--gold-400);
-  box-shadow: 0 0 8px rgba(214, 178, 94, 0.7);
-}
-
-.skill-card:hover .skill-list li {
-  color: var(--text);
-}
-
 .highlight-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
@@ -3375,18 +3567,6 @@ nav .footer-links {
    ========================================================================== */
 
 @media (max-width: 1100px) {
-  .skill-grid {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
-  .skill-card {
-    grid-column: span 2;
-  }
-
-  .skill-card:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-
   .why-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   }
@@ -3506,19 +3686,6 @@ nav .footer-links {
     grid-template-columns: 1fr;
   }
 
-  .skill-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .skill-card,
-  .skill-card:nth-child(4) {
-    grid-column: auto;
-  }
-
-  .skill-card:last-child {
-    grid-column: 1 / -1;
-  }
-
   .highlight-strip {
     grid-template-columns: 1fr;
   }
@@ -3575,11 +3742,6 @@ nav .footer-links {
     scroll-snap-align: start;
   }
 
-  html.js .testimonials-grid > .reveal {
-    opacity: 1;
-    transform: none;
-  }
-
   .carousel-controls {
     display: flex;
   }
@@ -3608,10 +3770,6 @@ nav .footer-links {
   .stat-card-icon svg {
     width: 24px;
     height: 24px;
-  }
-
-  .skill-grid {
-    grid-template-columns: 1fr;
   }
 
   .stat-card-value {
@@ -3650,7 +3808,12 @@ nav .footer-links {
 
   .footer-bottom {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-actions {
+    justify-content: center;
   }
 }
 
@@ -3663,8 +3826,4 @@ nav .footer-links {
     transition-duration: 0.001ms !important;
   }
 
-  html.js .reveal {
-    opacity: 1;
-    transform: none;
-  }
 }

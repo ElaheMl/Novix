@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { SELECT_SERVICE_EVENT, prefersReducedMotion, scrollToSection } from "@/lib/scroll";
 
 export const SECTION_CHANGE_EVENT = "novix:section";
+export const CLOSE_DIALOG_EVENT = "novix:close-dialog";
 
 export function PageEnhancements() {
   useEffect(() => {
@@ -27,12 +28,20 @@ export function PageEnhancements() {
       if (!id || !document.getElementById(id)) return;
 
       event.preventDefault();
+      const navigate = () => {
+        if (anchor.dataset.service) {
+          window.dispatchEvent(new CustomEvent(SELECT_SERVICE_EVENT, { detail: anchor.dataset.service }));
+        }
+        scrollToSection(id);
+      };
       const dialog = anchor.closest("dialog");
-      if (dialog?.open) dialog.close();
-      if (anchor.dataset.service) {
-        window.dispatchEvent(new CustomEvent(SELECT_SERVICE_EVENT, { detail: anchor.dataset.service }));
+      if (dialog?.open) {
+        dialog.addEventListener("close", navigate, { once: true });
+        if (!dialog.dispatchEvent(new Event(CLOSE_DIALOG_EVENT, { cancelable: true }))) return;
+        dialog.removeEventListener("close", navigate);
+        dialog.close();
       }
-      scrollToSection(id);
+      navigate();
     }
 
     document.addEventListener("click", onClick);
@@ -51,17 +60,46 @@ export function PageEnhancements() {
     );
     sections.forEach((section) => spy.observe(section));
 
+    const showNow = (el: Element) => {
+      el.classList.add("is-visible", "is-instant");
+      reveal.unobserve(el);
+    };
     const reveal = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-visible");
-          reveal.unobserve(entry.target);
+        const entering = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => {
+            const dy = a.boundingClientRect.top - b.boundingClientRect.top;
+            if (Math.abs(dy) > 24) return dy;
+            return a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+          });
+        let order = 0;
+        for (const { target } of entering) {
+          const el = target as HTMLElement;
+          reveal.unobserve(el);
+          if (!el.classList.contains("reveal-media") && !el.classList.contains("reveal-shell")) {
+            el.style.setProperty("--delay", `${Math.min(order, 5) * 80}ms`);
+            order++;
+          }
+          el.classList.add("is-visible");
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0 },
     );
-    document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+    const reduceMotion = prefersReducedMotion();
+    document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
+      if (reduceMotion || el.getBoundingClientRect().bottom < 0) showNow(el);
+      else reveal.observe(el);
+    });
+
+    function onFocusIn(event: FocusEvent) {
+      let el = (event.target as Element | null)?.closest(".reveal");
+      while (el) {
+        if (!el.classList.contains("is-visible")) showNow(el);
+        el = el.parentElement?.closest(".reveal");
+      }
+    }
+    document.addEventListener("focusin", onFocusIn);
 
     function onPointerMove(event: PointerEvent) {
       const target = (event.target as Element | null)?.closest<HTMLElement>(".spotlight");
@@ -107,6 +145,7 @@ export function PageEnhancements() {
     return () => {
       document.removeEventListener("click", onClick);
       document.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("focusin", onFocusIn);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
