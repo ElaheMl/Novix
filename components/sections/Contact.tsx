@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
+import { withBasePath } from "@/lib/paths";
 import { ContactForm } from "../ContactForm";
 import { GoldAmbient } from "../GoldAmbient";
 import { ArrowIcon, Icon } from "../Icon";
@@ -67,7 +68,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
 
             <img
               className="contact-info-mark"
-              src="/brand/novix-wordmark.png"
+              src={withBasePath("/brand/novix-wordmark.png")}
               alt=""
               width={655}
               height={97}

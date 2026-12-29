@@ -7,6 +7,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, locales } from "@/content";
 import { site } from "@/content/site";
+import { trailingSlash } from "@/lib/paths";
 
 export const dynamicParams = false;
 
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { meta } = getDictionary(locale);
+  const localeHref = (value: string) => `/${value}${trailingSlash ? "/" : ""}`;
 
   return {
     metadataBase: new URL(site.url),
@@ -30,15 +32,15 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     description: meta.description,
     applicationName: "NOVIX",
     alternates: {
-      canonical: `/${locale}`,
-      languages: { fa: "/fa", en: "/en", "x-default": "/fa" },
+      canonical: localeHref(locale),
+      languages: { fa: localeHref("fa"), en: localeHref("en"), "x-default": localeHref("fa") },
     },
     openGraph: {
       type: "website",
       siteName: meta.siteName,
       title: meta.ogTitle,
       description: meta.ogDescription,
-      url: `/${locale}`,
+      url: localeHref(locale),
       locale: locale === "fa" ? "fa_IR" : "en_US",
       alternateLocale: locale === "fa" ? "en_US" : "fa_IR",
       images: [{ url: "/brand/novix-og.png", width: 1024, height: 341, alt: "NOVIX" }],

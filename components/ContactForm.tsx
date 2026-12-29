@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { site } from "@/content/site";
 import type { Dictionary, Locale } from "@/content/types";
 import { validateContact, type ContactErrors, type ContactField, type ContactInput } from "@/lib/contact";
+import { withBasePath } from "@/lib/paths";
 import { SELECT_SERVICE_EVENT } from "@/lib/scroll";
 import { ArrowIcon } from "./Icon";
 
@@ -27,6 +29,22 @@ const emptyInput: ContactInput = {
 };
 
 const fieldOrder: ContactField[] = ["name", "email", "phone", "company", "service", "budget", "message", "consent"];
+
+function openMailClient(values: ContactInput, locale: Locale) {
+  const lines = [
+    `Name: ${values.name}`,
+    `Email: ${values.email}`,
+    values.phone ? `Phone: ${values.phone}` : "",
+    values.company ? `Company: ${values.company}` : "",
+    values.service ? `Service: ${values.service}` : "",
+    values.budget ? `Budget: ${values.budget}` : "",
+    `Language: ${locale}`,
+    "",
+    values.message,
+  ].filter(Boolean);
+
+  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`NOVIX enquiry — ${values.name}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 export function ContactForm({ locale, form, services, requiredLabel }: Props) {
   const [values, setValues] = useState<ContactInput>(emptyInput);
@@ -73,7 +91,7 @@ export function ContactForm({ locale, form, services, requiredLabel }: Props) {
     setStatus("sending");
     const honeypot = (formRef.current?.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(withBasePath("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, locale, website: honeypot, startedAt: startedAt.current }),
@@ -81,11 +99,19 @@ export function ContactForm({ locale, form, services, requiredLabel }: Props) {
       if (response.ok) {
         setStatus("success");
         setValues(emptyInput);
+      } else if (response.status === 404 || response.status === 405 || response.status === 501) {
+        openMailClient(values, locale);
+        setStatus("idle");
       } else {
         setStatus(response.status === 429 ? "rateLimited" : "failure");
       }
     } catch {
-      setStatus("failure");
+      try {
+        openMailClient(values, locale);
+        setStatus("idle");
+      } catch {
+        setStatus("failure");
+      }
     }
     requestAnimationFrame(() => statusRef.current?.focus());
   }

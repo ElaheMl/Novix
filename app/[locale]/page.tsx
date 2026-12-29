@@ -28,7 +28,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       name: "NOVIX",
       alternateName: "نوویکس",
       description: dict.meta.description,
-      url: `${site.url}/${locale}`,
+      url: `${site.url}/${locale}/`,
       logo: `${site.url}/brand/novix-og.png`,
       email: site.email,
       telephone: site.phone,

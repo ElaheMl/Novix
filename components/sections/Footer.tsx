@@ -1,6 +1,7 @@
 import { copyrightYear, otherLocale } from "@/content";
 import { site } from "@/content/site";
 import type { Dictionary } from "@/content/types";
+import { withBasePath } from "@/lib/paths";
 import { LanguageSwitch } from "../LanguageSwitch";
 
 export function Footer({ dict }: { dict: Dictionary }) {
@@ -10,7 +11,7 @@ export function Footer({ dict }: { dict: Dictionary }) {
       <div className="container footer-grid reveal reveal-group">
         <div className="footer-brand">
           <a href="#hero" aria-label={a11y.logoHome} className="footer-logo">
-            <img src="/brand/novix-wordmark.png" alt="" width={655} height={97} loading="lazy" />
+            <img src={withBasePath("/brand/novix-wordmark.png")} alt="" width={655} height={97} loading="lazy" />
           </a>
           <p className="footer-tagline">{footer.tagline}</p>
         </div>

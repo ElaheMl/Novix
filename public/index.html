@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOVIX</title>
+    <script>
+      (function () {
+        var match = document.cookie.match(/(?:^|; )NEXT_LOCALE=([^;]+)/);
+        var locale = match && match[1] === "en" ? "en" : "fa";
+        var base = location.pathname.replace(/\/?$/, "/");
+        location.replace(base + locale + "/");
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=fa/" />
+  </head>
+  <body></body>
+</html>

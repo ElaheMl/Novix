@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/content/types";
+import { withBasePath } from "@/lib/paths";
 import { ArrowIcon } from "../Icon";
 
 export function Hero({ dict }: { dict: Dictionary }) {
@@ -14,7 +15,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
 
       <div className="container hero-inner">
         <img
-          src="/brand/novix-wordmark-flare.png"
+          src={withBasePath("/brand/novix-wordmark-flare.png")}
           alt="NOVIX"
           width={820}
           height={140}

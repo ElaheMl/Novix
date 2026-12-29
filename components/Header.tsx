@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { sectionIds, type Dictionary, type Locale, type SectionId } from "@/content/types";
+import { withBasePath } from "@/lib/paths";
 import { prefersReducedMotion } from "@/lib/scroll";
 import { ArrowIcon } from "./Icon";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -112,7 +113,7 @@ export function Header({ locale, otherLocale, nav, a11y, availability }: Props) 
       <header className={`site-header ${solid ? "is-solid" : ""}`}>
         <div className="container header-inner">
           <a href="#hero" className="header-logo" aria-label={a11y.logoHome}>
-            <img src="/brand/novix-wordmark.png" alt="" width={655} height={97} />
+            <img src={withBasePath("/brand/novix-wordmark.png")} alt="" width={655} height={97} />
           </a>
 
           <nav className="header-nav" aria-label={a11y.mainNav}>
@@ -151,7 +152,7 @@ export function Header({ locale, otherLocale, nav, a11y, availability }: Props) 
         <div className="mobile-menu-panel">
           <span className="mobile-menu-glow" aria-hidden="true" />
           <div className="mobile-menu-top">
-            <img src="/brand/novix-wordmark.png" alt="" width={655} height={97} className="mobile-menu-logo" />
+            <img src={withBasePath("/brand/novix-wordmark.png")} alt="" width={655} height={97} className="mobile-menu-logo" />
             <button type="button" className="mobile-menu-close" aria-label={a11y.closeMenu} onClick={closeMenu}>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
